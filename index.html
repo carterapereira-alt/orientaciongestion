@@ -3,149 +3,254 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Orientaciongestion | Acceso Seguro</title>
+  <title>Orientaciongestion | Inteligencia Operativa y Auditoría Catastral</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .glass-card { background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); }
+    .hero-gradient { background: linear-gradient(135deg, #0F2342 0%, #1B365D 55%, #234E7A 100%); }
+  </style>
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans">
+<body class="bg-slate-100 text-slate-800 antialiased">
 
   <!-- PANTALLA DE BLOQUEO / LOGIN -->
-  <div id="loginOverlay" class="fixed inset-0 bg-[#1B365D] flex items-center justify-center z-50 px-4">
-    <div class="bg-white rounded-xl shadow-2xl max-w-md w-full p-7 space-y-5">
+  <div id="loginOverlay" class="fixed inset-0 hero-gradient flex items-center justify-center z-50 px-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 space-y-6 border border-slate-200">
       <div class="text-center">
-        <span class="inline-block bg-sky-100 text-[#1B365D] text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Acceso Restringido</span>
-        <h2 class="text-2xl font-extrabold text-[#1B365D] mt-2">ORIENTACIONGESTION</h2>
-        <p class="text-xs text-slate-500 mt-1">Auditoría Catastral, Predios Multicontrato y Cartera</p>
+        <div class="inline-flex items-center gap-1.5 bg-sky-50 border border-sky-200 text-[#1B365D] text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          Plataforma de Inteligencia Catastral
+        </div>
+        <h2 class="text-2xl font-black text-[#0F2342] mt-3 tracking-tight">ORIENTACIONGESTION</h2>
+        <p class="text-xs text-slate-500 mt-1">Auditoría Predictiva, Control de Gestoras y Decisión de Cartera</p>
       </div>
-      <div class="space-y-3">
+      <div class="space-y-4">
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Usuario</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Usuario Operativo</label>
           <input id="loginUser" type="text" placeholder="Ej. admin"
-            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#1B365D]" />
+            class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B365D]" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Contraseña / Clave de Acceso</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Clave de Seguridad</label>
           <input id="loginPass" type="password" placeholder="••••••••"
             onkeydown="if(event.key==='Enter') iniciarSesion()"
-            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#1B365D]" />
+            class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B365D]" />
         </div>
-        <p id="loginError" class="text-xs text-rose-600 font-semibold hidden">Usuario o contraseña incorrectos.</p>
+        <p id="loginError" class="text-xs text-rose-600 font-semibold hidden bg-rose-50 p-2 rounded-lg border border-rose-200">Usuario o contraseña incorrectos.</p>
         <button onclick="iniciarSesion()"
-          class="w-full bg-[#1B365D] hover:bg-slate-800 text-white font-bold text-sm py-2.5 rounded-lg shadow transition">
-          Ingresar al Sistema
+          class="w-full bg-[#1B365D] hover:bg-[#0F2342] text-white font-bold text-sm py-3 rounded-xl shadow-lg transition transform active:scale-[0.99]">
+          Ingresar al Centro de Control
         </button>
       </div>
-      <p class="text-[11px] text-center text-slate-400">Protegido con validación SHA-256 + Token de Google Sheets</p>
+      <p class="text-[11px] text-center text-slate-400">Cifrado SHA-256 + Sincronización Segura Google Sheets</p>
     </div>
   </div>
 
-  <!-- APLICACIÓN PRINCIPAL (Oculta hasta iniciar sesión) -->
-  <div id="appContainer" class="hidden">
-    <header class="bg-[#1B365D] text-white shadow-md">
-      <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-3">
-        <div>
-          <h1 class="text-xl font-bold tracking-tight">ORIENTACIONGESTION</h1>
-          <p class="text-xs text-slate-300">Auditoría Inteligente de Campo, Predios Multicontrato y Orientación de Cartera</p>
+  <!-- APLICACIÓN PRINCIPAL -->
+  <div id="appContainer" class="hidden min-h-screen flex flex-col">
+    <!-- HEADER EJECUTIVO -->
+    <header class="hero-gradient text-white shadow-lg sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-col lg:flex-row justify-between items-center gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center font-black text-lg text-sky-300">
+            OG
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-lg font-black tracking-tight">ORIENTACIONGESTION</h1>
+              <span class="text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 rounded-full">v5.0 BI & DECISIÓN</span>
+            </div>
+            <p class="text-[11px] text-slate-300">Auditoría Catastral, Existencia en Rutero, Score de Gestoras y Recuperación de Cartera</p>
+          </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <input id="gasUrl" type="text" placeholder="URL Google Apps Script (/exec)"
-            class="px-3 py-1.5 text-xs text-slate-900 rounded bg-white w-64 focus:outline-none" />
-          <button onclick="guardarConfig()" class="bg-[#2C5E8A] hover:bg-sky-700 text-xs font-semibold px-3 py-1.5 rounded">
+          <div class="relative">
+            <input id="gasUrl" type="text" placeholder="Pega URL Google Apps Script (/exec)"
+              class="px-3 py-1.5 text-xs text-slate-900 rounded-lg bg-white/95 w-64 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+          </div>
+          <button onclick="guardarConfig()" class="bg-sky-600 hover:bg-sky-500 text-xs font-bold px-3.5 py-1.5 rounded-lg shadow transition">
             Conectar Sheets
           </button>
-          <button onclick="cerrarSesion()" class="bg-rose-700 hover:bg-rose-800 text-xs font-semibold px-3 py-1.5 rounded">
+          <button onclick="cerrarSesion()" class="bg-rose-600/90 hover:bg-rose-600 text-xs font-bold px-3 py-1.5 rounded-lg transition">
             Salir
           </button>
         </div>
       </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
-      <section class="bg-white p-5 rounded-lg shadow-sm border border-slate-200">
-        <h2 class="text-sm font-bold text-[#1B365D] uppercase mb-3">1. Cargar Archivos Excel para Auditoría</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="border border-dashed border-slate-300 rounded p-3 bg-slate-50">
-            <label class="block text-xs font-bold text-slate-700 mb-1">Base Asignados (ORIENTACION 101.xlsx)</label>
-            <input type="file" id="file101" accept=".xlsx,.xls" class="text-xs w-full" />
+    <main class="max-w-7xl mx-auto px-4 py-6 space-y-6 flex-1 w-full">
+
+      <!-- 1. ZONA DE CARGA DE INSUMOS -->
+      <section class="glass-card p-5 rounded-2xl shadow-sm border border-slate-200">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-sm font-extrabold text-[#0F2342] uppercase tracking-wide">1. Carga de Bases Operativas</h2>
+            <p class="text-xs text-slate-500">Sube los 3 archivos Excel para cruzar SICO, Campo y Rutero Maestro en tiempo real.</p>
           </div>
-          <div class="border border-dashed border-slate-300 rounded p-3 bg-slate-50">
-            <label class="block text-xs font-bold text-slate-700 mb-1">Reporte Ejecutados (ejeutados.xlsx)</label>
-            <input type="file" id="fileEj" accept=".xlsx,.xls" class="text-xs w-full" />
-          </div>
-          <div class="border border-dashed border-slate-300 rounded p-3 bg-slate-50">
-            <label class="block text-xs font-bold text-slate-700 mb-1">Rutero Maestro (RUTERO A OCT2026.xlsx)</label>
-            <input type="file" id="fileRut" accept=".xlsx,.xls" class="text-xs w-full" />
-          </div>
+          <span id="statusMsg" class="text-xs font-semibold text-sky-700 bg-sky-50 px-3 py-1 rounded-full border border-sky-200 hidden"></span>
         </div>
-        <div class="mt-4 flex flex-wrap gap-3">
-          <button onclick="ejecutarAuditoria()" class="bg-[#1B365D] hover:bg-slate-800 text-white text-xs font-bold px-5 py-2.5 rounded shadow">
-            Ejecutar Auditoría y Detectar Errores
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <label class="group cursor-pointer border-2 border-dashed border-slate-300 hover:border-[#1B365D] rounded-xl p-4 bg-slate-50/70 hover:bg-sky-50/40 transition block">
+            <span class="text-[11px] font-extrabold text-[#1B365D] uppercase block">Archivo 1 · Asignados</span>
+            <span class="text-xs text-slate-500 block mb-2">ORIENTACION 101.xlsx</span>
+            <input type="file" id="file101" accept=".xlsx,.xls" class="text-xs w-full file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#1B365D] file:text-white hover:file:bg-slate-800" />
+          </label>
+          <label class="group cursor-pointer border-2 border-dashed border-slate-300 hover:border-[#1B365D] rounded-xl p-4 bg-slate-50/70 hover:bg-sky-50/40 transition block">
+            <span class="text-[11px] font-extrabold text-[#1B365D] uppercase block">Archivo 2 · Ejecutados</span>
+            <span class="text-xs text-slate-500 block mb-2">ejeutados.xlsx</span>
+            <input type="file" id="fileEj" accept=".xlsx,.xls" class="text-xs w-full file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#1B365D] file:text-white hover:file:bg-slate-800" />
+          </label>
+          <label class="group cursor-pointer border-2 border-dashed border-slate-300 hover:border-[#1B365D] rounded-xl p-4 bg-slate-50/70 hover:bg-sky-50/40 transition block">
+            <span class="text-[11px] font-extrabold text-[#1B365D] uppercase block">Archivo 3 · Rutero Maestro</span>
+            <span class="text-xs text-slate-500 block mb-2">RUTERO A OCT2026.xlsx</span>
+            <input type="file" id="fileRut" accept=".xlsx,.xls" class="text-xs w-full file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#1B365D] file:text-white hover:file:bg-slate-800" />
+          </label>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <button onclick="ejecutarAuditoria()" class="bg-[#1B365D] hover:bg-[#0F2342] text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-md transition flex items-center gap-2">
+            <span>⚡ Ejecutar Auditoría Inteligente y Diagnóstico</span>
           </button>
           <button id="btnDescargar" onclick="descargarExcel()" disabled
-            class="bg-emerald-700 disabled:bg-slate-300 hover:bg-emerald-800 text-white text-xs font-bold px-5 py-2.5 rounded shadow">
-            Descargar Excel Corregido (.xlsx)
+            class="bg-emerald-600 disabled:bg-slate-300 hover:bg-emerald-700 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-md transition">
+            📥 Descargar Excel Ejecutivo (3 Hojas)
           </button>
           <button id="btnSyncSheets" onclick="enviarAGoogleSheets()" disabled
-            class="bg-[#2C5E8A] disabled:bg-slate-300 hover:bg-sky-700 text-white text-xs font-bold px-5 py-2.5 rounded shadow">
-            Enviar Resultados a Google Sheets
+            class="bg-sky-700 disabled:bg-slate-300 hover:bg-sky-800 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-md transition">
+            ☁️ Sincronizar con Google Sheets
           </button>
         </div>
-        <p id="statusMsg" class="text-xs text-slate-500 mt-2"></p>
       </section>
 
-      <section class="grid grid-cols-2 md:grid-cols-5 gap-4">
-        <div class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 text-center">
-          <p class="text-[11px] font-bold text-slate-500 uppercase">Total Casos</p>
-          <p id="kpiTotal" class="text-2xl font-extrabold text-[#1B365D] mt-1">0</p>
+      <!-- 2. TARJETAS KPI EJECUTIVAS -->
+      <section class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1.5 h-full bg-[#1B365D]"></div>
+          <p class="text-[11px] font-bold text-slate-500 uppercase">Total Lote</p>
+          <p id="kpiTotal" class="text-2xl font-black text-[#0F2342] mt-1">0</p>
+          <p id="kpiAvance" class="text-[11px] text-slate-500 mt-0.5">0% ejecutado</p>
         </div>
-        <div class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 text-center">
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1.5 h-full bg-emerald-500"></div>
           <p class="text-[11px] font-bold text-emerald-700 uppercase">OK Conciliados</p>
-          <p id="kpiOk" class="text-2xl font-extrabold text-emerald-700 mt-1">0</p>
+          <p id="kpiOk" class="text-2xl font-black text-emerald-700 mt-1">0</p>
+          <p id="kpiOkPct" class="text-[11px] text-emerald-600 mt-0.5">Listos Veolia</p>
         </div>
-        <div class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 text-center">
-          <p class="text-[11px] font-bold text-sky-700 uppercase">Corregidos</p>
-          <p id="kpiCorr" class="text-2xl font-extrabold text-sky-700 mt-1">0</p>
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1.5 h-full bg-sky-500"></div>
+          <p class="text-[11px] font-bold text-sky-700 uppercase">Corregidos Auto</p>
+          <p id="kpiCorr" class="text-2xl font-black text-sky-700 mt-1">0</p>
+          <p class="text-[11px] text-sky-600 mt-0.5">Errores digitación</p>
         </div>
-        <div class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 text-center">
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-amber-300 bg-amber-50/30 relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1.5 h-full bg-amber-500"></div>
+          <p class="text-[11px] font-bold text-amber-800 uppercase">Gestión Errada</p>
+          <p id="kpiGestErr" class="text-2xl font-black text-amber-800 mt-1">0</p>
+          <p class="text-[11px] text-amber-700 mt-0.5">Devolver a campo</p>
+        </div>
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1.5 h-full bg-rose-500"></div>
           <p class="text-[11px] font-bold text-rose-700 uppercase">Alertas Cartera</p>
-          <p id="kpiAlert" class="text-2xl font-extrabold text-rose-700 mt-1">0</p>
+          <p id="kpiAlert" class="text-2xl font-black text-rose-700 mt-1">0</p>
+          <p id="kpiBalanceUh" class="text-[11px] text-rose-600 font-semibold mt-0.5">Balance: 0 UH</p>
         </div>
-        <div class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 text-center">
-          <p class="text-[11px] font-bold text-slate-600 uppercase">Pendientes</p>
-          <p id="kpiPend" class="text-2xl font-extrabold text-slate-600 mt-1">0</p>
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1.5 h-full bg-teal-600"></div>
+          <p class="text-[11px] font-bold text-teal-800 uppercase">En Rutero Maestro</p>
+          <p id="kpiEnRutero" class="text-2xl font-black text-teal-800 mt-1">0</p>
+          <p id="kpiNoRutero" class="text-[11px] text-slate-500 mt-0.5">0 fuera de Rutero</p>
         </div>
       </section>
 
-      <section class="bg-white p-5 rounded-lg shadow-sm border border-slate-200">
-        <div class="flex flex-col md:flex-row justify-between items-center mb-3 gap-2">
-          <h2 class="text-sm font-bold text-[#1B365D] uppercase">2. Detalle de Auditoría y Orientación de Cartera</h2>
-          <div class="flex gap-2">
-            <select id="filtroEstado" onchange="renderTabla()" class="border border-slate-300 rounded px-2 py-1 text-xs">
-              <option value="TODOS">Todos los Estados</option>
-              <option value="Corregido">Corregido</option>
-              <option value="Alerta - Acción Cartera">Alerta - Acción Cartera</option>
-              <option value="OK">OK</option>
-              <option value="Pendiente Gestión">Pendiente Gestión</option>
-            </select>
-            <input id="buscador" onkeyup="renderTabla()" type="text" placeholder="Buscar caso, contrato o dirección..."
-              class="border border-slate-300 rounded px-3 py-1 text-xs w-60" />
+      <!-- 3. PANEL DE DECISIONES ESTRATÉGICAS ("QUÉ HACER AHORA") -->
+      <section id="panelDecisiones" class="hidden space-y-4">
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-sm font-extrabold text-[#0F2342] uppercase tracking-wide">2. Centro de Decisiones: ¿Qué Hacer con los Resultados?</h2>
+              <p class="text-xs text-slate-500">Plan de acción inmediato clasificado por impacto operativo y recuperación de cartera. Haz clic en cualquier tarjeta para filtrar la tabla.</p>
+            </div>
+            <button onclick="resetFiltros()" class="text-xs font-bold text-sky-700 hover:underline">Ver todos los casos</button>
+          </div>
+          <div id="gridDecisiones" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
+
+        <!-- 4. GRÁFICOS INTERACTIVOS Y RANKING DE GESTORAS -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+            <h3 class="text-xs font-extrabold text-[#0F2342] uppercase mb-3">Distribución de Auditoría</h3>
+            <div class="h-56 flex items-center justify-center">
+              <canvas id="chartEstados"></canvas>
+            </div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+            <h3 class="text-xs font-extrabold text-[#0F2342] uppercase mb-3">Impacto en Cartera (Unidades Habitacionales)</h3>
+            <div class="h-56 flex items-center justify-center">
+              <canvas id="chartUnidades"></canvas>
+            </div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col">
+            <h3 class="text-xs font-extrabold text-[#0F2342] uppercase mb-2">Score de Calidad por Gestora</h3>
+            <p class="text-[11px] text-slate-500 mb-3">Efectividad basada en conciliación exacta vs. errores de digitación o gestión errada.</p>
+            <div id="panelGestoras" class="space-y-3 overflow-y-auto max-h-52 pr-1"></div>
           </div>
         </div>
-        <div class="overflow-x-auto max-h-[520px]">
+      </section>
+
+      <!-- 5. TABLA DETALLADA DE RESULTADOS -->
+      <section class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-4 gap-3">
+          <div>
+            <h2 class="text-sm font-extrabold text-[#0F2342] uppercase tracking-wide">3. Matriz Operativa de Casos y Acciones</h2>
+            <p id="contadorTabla" class="text-xs text-slate-500">Mostrando 0 registros</p>
+          </div>
+          <div class="flex flex-wrap gap-2 w-full lg:w-auto">
+            <select id="filtroAccion" onchange="renderTabla()" class="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold bg-slate-50">
+              <option value="TODOS">Acción: Todas</option>
+              <option value="REPORTAR_VEOLIA">1. Reportar a Veolia (OK/Corregidos)</option>
+              <option value="DEVOLVER_CAMPO">2. Devolver a Terreno (Gestión Errada)</option>
+              <option value="ALTA_UH">3. Facturar Altas (+UH)</option>
+              <option value="BAJA_DEPURACION">4. Depurar / Reducir (-UH o Baja)</option>
+              <option value="GESTIONAR_PENDIENTE">5. Programar Visita (Pendientes)</option>
+            </select>
+            <select id="filtroRutero" onchange="renderTabla()" class="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold bg-slate-50">
+              <option value="TODOS">Rutero: Todos</option>
+              <option value="SÍ EXISTE EN RUTERO">Sí Existe en Rutero</option>
+              <option value="NO EXISTE EN RUTERO">No Existe en Rutero</option>
+            </select>
+            <select id="filtroEstado" onchange="renderTabla()" class="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold bg-slate-50">
+              <option value="TODOS">Estado: Todos</option>
+              <option value="Gestión Errada - Devolver a Terreno">Gestión Errada</option>
+              <option value="Corregido">Corregido</option>
+              <option value="Alerta - Acción Cartera">Alerta Cartera</option>
+              <option value="OK">OK</option>
+              <option value="Pendiente Gestión">Pendiente</option>
+            </select>
+            <input id="buscador" onkeyup="renderTabla()" type="text" placeholder="Buscar caso, gestora, medidor, contrato..."
+              class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-[#1B365D]" />
+          </div>
+        </div>
+
+        <div class="overflow-x-auto max-h-[560px] rounded-xl border border-slate-200">
           <table class="min-w-full text-xs border-collapse">
-            <thead class="bg-[#1B365D] text-white sticky top-0">
+            <thead class="bg-[#0F2342] text-white sticky top-0 z-10">
               <tr>
-                <th class="p-2 text-left">Caso</th>
-                <th class="p-2 text-left">Dirección</th>
-                <th class="p-2 text-left">Contratos Predio</th>
-                <th class="p-2 text-center">Rutero (R/NR/Tot)</th>
-                <th class="p-2 text-center">Campo (R/NR/Tot)</th>
-                <th class="p-2 text-center">Estado Auditoría</th>
-                <th class="p-2 text-left">Detalle Ajuste y Motivo</th>
-                <th class="p-2 text-left">Orientación Cartera y Acción</th>
+                <th class="p-2.5 text-left">Caso / Gestora</th>
+                <th class="p-2.5 text-left">Dirección / Barrio</th>
+                <th class="p-2.5 text-center">Rutero Maestro</th>
+                <th class="p-2.5 text-left">Contratos / Medidor</th>
+                <th class="p-2.5 text-center">Rutero (R/NR/Tot)</th>
+                <th class="p-2.5 text-center">Campo (R/NR/Tot)</th>
+                <th class="p-2.5 text-center">Estado Auditoría</th>
+                <th class="p-2.5 text-left">Hallazgo / Corrección</th>
+                <th class="p-2.5 text-left">Decisión y Acción a Ejecutar</th>
               </tr>
             </thead>
-            <tbody id="tbodyResultados" class="divide-y divide-slate-200"></tbody>
+            <tbody id="tbodyResultados" class="divide-y divide-slate-200 bg-white"></tbody>
           </table>
         </div>
       </section>
@@ -153,15 +258,13 @@
   </div>
 
   <script>
-    // =========================================================================
-    // CONFIGURACIÓN DE SEGURIDAD
-    // Usuario = admin | Contraseña = Orientacion2026*
-    // =========================================================================
     const USUARIO_VALIDO = "admin";
     const CLAVE_INICIAL_PLAIN = "Orientacion2026*";
 
     let resultadosAuditados = [];
     let tokenSesion = "";
+    let chartEstadosInstance = null;
+    let chartUnidadesInstance = null;
 
     async function sha256(texto) {
       const msgBuffer = new TextEncoder().encode(texto);
@@ -264,7 +367,10 @@
         alert("Selecciona al menos el archivo de Asignados (101) y Ejecutados.");
         return;
       }
-      document.getElementById("statusMsg").textContent = "Procesando y cruzando bases...";
+      const statusEl = document.getElementById("statusMsg");
+      statusEl.classList.remove("hidden");
+      statusEl.textContent = "Procesando bases, evaluando gestoras y generando plan de acción...";
+
       const data101 = await leerExcel(f101);
       const dataEj = await leerExcel(fEj);
       const dataRut = fRut ? await leerExcel(fRut) : [];
@@ -298,6 +404,7 @@
         const estado = String(row["ESTADO"] || ej["ESTADO EQUIPO PRINCIPAL"] || "PENDIENTE").trim().toUpperCase();
         const uSico = parseInt(row["Unidades SICO"] || 0, 10);
         const cat = String(row["Categoria"] || "").trim();
+        const gestora = String(ej["NOMBRE FUNCIONARIO"] || "Sin asignar").trim();
 
         const comRut = String(rut["COMUNA"] || row["Comuna"] || "").trim();
         const dirEst = String(rut["DIRECCION ESTANDARIZADA"] || row["Direccion Veolia"] || "").trim();
@@ -307,15 +414,36 @@
         hermanos.forEach(h => unicosMap.set(String(h["PRODUCTO"]).trim(), h));
         const listaPredio = Array.from(unicosMap.values());
 
+        const existeEnRutero = listaPredio.length > 0;
+        let metodoCruceRutero = "No encontrado en Rutero";
+        if (mapRutProd.has(prodSico)) metodoCruceRutero = "Por Producto exacto";
+        else if (mapRutContrato.has(contSico)) metodoCruceRutero = "Por Contrato exacto";
+        else if (existeEnRutero) metodoCruceRutero = "Por Dirección estandarizada";
+
+        const estadoExistenciaRutero = fRut
+          ? (existeEnRutero ? "SÍ EXISTE EN RUTERO" : "NO EXISTE EN RUTERO")
+          : "SIN RUTERO CARGADO";
+
         let rutRes = 0, rutNoRes = 0, rutTot = 0;
         const contratosSet = new Set([contSico]);
-        if (listaPredio.length > 0) {
+        const medidoresSet = new Set();
+        let tieneGpsRutero = false;
+        let gpsRuteroStr = "";
+
+        if (existeEnRutero) {
           listaPredio.forEach(p => {
             const uh = parseInt(p["UH. Actual"] || 0, 10) || 0;
             rutTot += uh;
             if (String(p["DESC_CATEGORIA"] || "").toUpperCase() === "RESIDENCIAL") rutRes += uh;
             else rutNoRes += uh;
             contratosSet.add(String(p["CONTRATO"]).trim());
+            const med = String(p["POSIBLE MEDIDOR"] || "").trim();
+            if (med && med !== "0") medidoresSet.add(med);
+            const gps = String(p["GEOREFERENCIACION MAPS"] || "").trim();
+            if (gps && gps !== "0" && gps.includes(",")) {
+              tieneGpsRutero = true;
+              gpsRuteroStr = gps;
+            }
           });
         } else {
           rutTot = uSico;
@@ -325,12 +453,15 @@
 
         let ajustes = [];
         let estadoAud = "Pendiente Gestión";
-        let accion = listaPredio.length > 1
-          ? `Predio multiproducto (${listaPredio.length} productos, ${rutTot} UH en Rutero). Validar todas las unidades.`
-          : "Ejecutar visita en terreno según ruta asignada.";
+        let accionCodigo = "GESTIONAR_PENDIENTE";
+        let accion = existeEnRutero
+          ? `PROGRAMAR VISITA: Predio verificado en Rutero (${listaPredio.length} producto(s), ${rutTot} UH).`
+          : "PROGRAMAR VISITA: Validar existencia física y medidor en terreno.";
         let campoResumen = "Pendiente";
         let totCampo = "";
-        let difU = "";
+        let difU = 0;
+        let uResFinal = 0;
+        let uNoResFinal = 0;
 
         const barrioEst = rut["DES_CBARRIO"] ? String(rut["DES_CBARRIO"]).trim() : String(row["Barrio"] || "").toUpperCase();
         if (String(row["Barrio"] || "").trim().toUpperCase() !== barrioEst.toUpperCase()) {
@@ -340,52 +471,93 @@
           ajustes.push(`Comuna ajustada: ${row["Comuna"]} -> ${comRut}`);
         }
 
+        const medidoresTxt = medidoresSet.size > 0 ? Array.from(medidoresSet).join(", ") : "Sin medidor en Rutero";
+
         if (estado === "COMPLETADO") {
           let uRes = parseInt(ej["UNIDADES RESIDENCIALES"] || 0, 10) || 0;
           let uNoRes = parseInt(ej["UNIDADES NO RESIDENCIALES"] || 0, 10) || 0;
           const obs = String(ej["OBSERVACIONES"] || "");
-          const detRes = String(ej["DETALLE RESULTADO"] || "").trim();
+          const detRes = String(ej["DETALLE RESULTADO"] || "").trim().toUpperCase();
+          const localizo = String(ej["LOCALIZÓ PREDIO"] || "").trim().toUpperCase();
           const { resTxt, noResTxt } = extraerUnidadesTexto(obs);
 
           if (resTxt !== null && resTxt !== uRes) {
-            ajustes.push(`Unidades Res corregidas (${uRes} -> ${resTxt}) según texto de observación`);
+            ajustes.push(`Unidades Res corregidas (${uRes} -> ${resTxt}) según observación`);
             uRes = resTxt;
           }
           if (noResTxt !== null && noResTxt !== uNoRes) {
-            ajustes.push(`Unidades No Res corregidas (${uNoRes} -> ${noResTxt}) según texto de observación`);
+            ajustes.push(`Unidades No Res corregidas (${uNoRes} -> ${noResTxt}) según observación`);
             uNoRes = noResTxt;
           }
 
+          uResFinal = uRes;
+          uNoResFinal = uNoRes;
           totCampo = uRes + uNoRes;
           difU = totCampo - rutTot;
           campoResumen = `${uRes} Res / ${uNoRes} No Res / Tot: ${totCampo}`;
 
-          if (detRes === "DIRECCIÓN ERRADA") {
-            accion = "DEPURACIÓN / BAJA DE CARTERA: Predio inexistente en terreno. Tramitar baja en SICO.";
+          if (detRes === "DIRECCIÓN ERRADA" || localizo === "NO") {
+            const tieneMedidorActivo = medidoresSet.size > 0;
+            const suscriptorRutero = rut["SUSCRIPTOR"] ? String(rut["SUSCRIPTOR"]).trim() : "";
+
+            if (existeEnRutero && (tieneMedidorActivo || tieneGpsRutero)) {
+              estadoAud = "Gestión Errada - Devolver a Terreno";
+              accionCodigo = "DEVOLVER_CAMPO";
+              ajustes.unshift(`GESTIÓN ERRADA (${gestora}): Marcó '${detRes || "NO LOCALIZADO"}', pero el predio SÍ EXISTE en Rutero (${dirEst} | Suscriptor: ${suscriptorRutero} | Medidor: ${medidoresTxt}${tieneGpsRutero ? " | GPS: " + gpsRuteroStr : ""}).`);
+              accion = `DEVOLVER A TERRENO: Exigir revisita con medidor (${medidoresTxt})${tieneGpsRutero ? " y GPS (" + gpsRuteroStr + ")" : ""}.`;
+            } else if (existeEnRutero && !tieneMedidorActivo && !tieneGpsRutero) {
+              estadoAud = "Alerta - Acción Cartera";
+              accionCodigo = "BAJA_DEPURACION";
+              ajustes.unshift(`SÍ EXISTE EN RUTERO SIN MEDIDOR (${gestora}): Marcó '${detRes}'. Figura en Rutero (${dirEst} | ${suscriptorRutero}), sin medidor ni GPS.`);
+              accion = `VALIDAR FOTOS Y DEPURAR: Si soporte fotográfico confirma muro ciego/demolición, tramitar baja en SICO.`;
+            } else {
+              estadoAud = "Alerta - Acción Cartera";
+              accionCodigo = "BAJA_DEPURACION";
+              ajustes.unshift(`NO EXISTE EN RUTERO: Confirmado ausente en terreno y Rutero.`);
+              accion = "BAJA DE CARTERA PROCEDENTE: Tramitar baja definitiva en SICO.";
+            }
+          } else if (!existeEnRutero && fRut) {
+            estadoAud = "Alerta - Acción Cartera";
+            accionCodigo = "ALTA_UH";
+            ajustes.unshift(`PREDIO FUERA DE RUTERO: Gestora reportó ${totCampo} UH en predio no registrado en Rutero.`);
+            accion = "INCORPORAR A RUTERO: Validar contrato/producto nuevo antes de reportar a Veolia.";
           } else if (difU > 0) {
-            accion = `ALTA DE UNIDADES (+${difU} UH): Incorporar unidades omitidas a facturación.`;
+            accion = `FACTURAR ALTA (+${difU} UH): Incorporar ${difU} unidad(es) omitida(s) en SICO.`;
+            estadoAud = ajustes.length > 0 ? "Corregido" : "Alerta - Acción Cartera";
+            accionCodigo = "ALTA_UH";
           } else if (difU < 0) {
-            accion = `REDUCCIÓN DE UNIDADES (${difU} UH): Ajustar cobro para evitar cartera ficticia.`;
+            accion = `REDUCIR COBRO (${difU} UH): Ajustar unidades en SICO para evitar cartera ficticia.`;
+            estadoAud = ajustes.length > 0 ? "Corregido" : "Alerta - Acción Cartera";
+            accionCodigo = "BAJA_DEPURACION";
           } else if (cat.toUpperCase() !== "RESIDENCIAL" && uRes > 0 && uNoRes === 0) {
-            accion = "CAMBIO DE USO (NR -> R): Predio 100% residencial facturado como No Residencial.";
+            accion = "CAMBIO DE USO (NR -> R) Y REPORTAR A VEOLIA: Actualizar tarifa a Residencial.";
+            estadoAud = ajustes.length > 0 ? "Corregido" : "OK";
+            accionCodigo = "REPORTAR_VEOLIA";
           } else {
             accion = listaPredio.length > 1
-              ? `CONCILIACIÓN OK (MULTIPRODUCTO): ${totCampo} UH coinciden con los ${listaPredio.length} productos del Rutero.`
-              : "CONCILIACIÓN OK: Unidades y categoría consistentes.";
+              ? `REPORTAR A VEOLIA (OK MULTIPRODUCTO): ${totCampo} UH conciliadas con ${listaPredio.length} productos.`
+              : "REPORTAR A VEOLIA (OK): Conciliación exacta entre terreno y Rutero.";
+            estadoAud = ajustes.length > 0 ? "Corregido" : "OK";
+            accionCodigo = "REPORTAR_VEOLIA";
           }
-
-          estadoAud = ajustes.length > 0 ? "Corregido" : ((detRes === "DIRECCIÓN ERRADA" || difU !== 0) ? "Alerta - Acción Cartera" : "OK");
         }
 
         return {
           ...row,
+          "Gestora_Campo": gestora,
+          "Existe_en_Rutero": estadoExistenciaRutero,
+          "Metodo_Cruce_Rutero": metodoCruceRutero,
           "Dirección EMCALI": dirEst,
           "BARRIO ESTANDARIZADO": barrioEst,
           "COMUNA ESTANDARIZADA": comRut,
+          "Unidades_Res_Corregidas": estado === "COMPLETADO" ? uResFinal : "",
+          "Unidades_NoRes_Corregidas": estado === "COMPLETADO" ? uNoResFinal : "",
           "No Unidades Entregadas": totCampo,
-          "Dif Unidades": difU,
+          "Dif Unidades": estado === "COMPLETADO" ? difU : "",
           "Estado_Auditoria": estadoAud,
+          "Accion_Codigo": accionCodigo,
           "Contratos_Predio": Array.from(contratosSet).join(", "),
+          "Medidor_Rutero": medidoresTxt,
           "Rutero_Resumen": `${rutRes} Res / ${rutNoRes} No Res / Tot: ${rutTot}`,
           "Campo_Resumen": campoResumen,
           "Detalle_Ajuste_y_Motivo": ajustes.length > 0 ? ajustes.join(" ; ") : (estado === "COMPLETADO" ? "Sin ajustes de digitación." : "Pendiente de visita."),
@@ -393,56 +565,274 @@
         };
       });
 
-      actualizarKPIs();
+      actualizarKPIsYDecisiones();
+      renderGraficosYGestoras();
       renderTabla();
+
+      document.getElementById("panelDecisiones").classList.remove("hidden");
       document.getElementById("btnDescargar").disabled = false;
       document.getElementById("btnSyncSheets").disabled = false;
-      document.getElementById("statusMsg").textContent = `Auditoría completada: ${resultadosAuditados.length} registros procesados.`;
+      statusEl.textContent = `✅ Auditoría completada: ${resultadosAuditados.length} registros analizados.`;
     }
 
-    function actualizarKPIs() {
-      document.getElementById("kpiTotal").textContent = resultadosAuditados.length;
-      document.getElementById("kpiOk").textContent = resultadosAuditados.filter(r => r.Estado_Auditoria === "OK").length;
-      document.getElementById("kpiCorr").textContent = resultadosAuditados.filter(r => r.Estado_Auditoria === "Corregido").length;
-      document.getElementById("kpiAlert").textContent = resultadosAuditados.filter(r => r.Estado_Auditoria === "Alerta - Acción Cartera").length;
-      document.getElementById("kpiPend").textContent = resultadosAuditados.filter(r => r.Estado_Auditoria === "Pendiente Gestión").length;
+    function actualizarKPIsYDecisiones() {
+      const tot = resultadosAuditados.length;
+      const comp = resultadosAuditados.filter(r => String(r["ESTADO"]).toUpperCase() === "COMPLETADO").length;
+      const ok = resultadosAuditados.filter(r => r.Estado_Auditoria === "OK").length;
+      const corr = resultadosAuditados.filter(r => r.Estado_Auditoria === "Corregido").length;
+      const gestErr = resultadosAuditados.filter(r => r.Estado_Auditoria === "Gestión Errada - Devolver a Terreno").length;
+      const alert = resultadosAuditados.filter(r => r.Estado_Auditoria === "Alerta - Acción Cartera").length;
+      const enRut = resultadosAuditados.filter(r => r.Existe_en_Rutero === "SÍ EXISTE EN RUTERO").length;
+      const noRut = resultadosAuditados.filter(r => r.Existe_en_Rutero === "NO EXISTE EN RUTERO").length;
+
+      let altasUh = 0, bajasUh = 0;
+      resultadosAuditados.forEach(r => {
+        const d = Number(r["Dif Unidades"]);
+        if (!isNaN(d) && r["Dif Unidades"] !== "") {
+          if (d > 0) altasUh += d;
+          if (d < 0) bajasUh += d;
+        }
+      });
+      const netoUh = altasUh + bajasUh;
+
+      document.getElementById("kpiTotal").textContent = tot;
+      document.getElementById("kpiAvance").textContent = `${tot ? Math.round((comp / tot) * 100) : 0}% ejecutado (${comp}/${tot})`;
+      document.getElementById("kpiOk").textContent = ok;
+      document.getElementById("kpiOkPct").textContent = `${ok + corr} listos para Veolia`;
+      document.getElementById("kpiCorr").textContent = corr;
+      document.getElementById("kpiGestErr").textContent = gestErr;
+      document.getElementById("kpiAlert").textContent = alert;
+      document.getElementById("kpiBalanceUh").textContent = `Neto: ${netoUh >= 0 ? "+" + netoUh : netoUh} UH (+${altasUh} / ${bajasUh})`;
+      document.getElementById("kpiEnRutero").textContent = enRut;
+      document.getElementById("kpiNoRutero").textContent = `${noRut} fuera de Rutero`;
+
+      // Construir tarjetas de acción inmediata ("Qué hacer ahora")
+      const cReportar = resultadosAuditados.filter(r => r.Accion_Codigo === "REPORTAR_VEOLIA").length;
+      const cDevolver = resultadosAuditados.filter(r => r.Accion_Codigo === "DEVOLVER_CAMPO").length;
+      const cAltas = resultadosAuditados.filter(r => r.Accion_Codigo === "ALTA_UH").length;
+      const cBajas = resultadosAuditados.filter(r => r.Accion_Codigo === "BAJA_DEPURACION").length;
+
+      const cards = [
+        {
+          code: "REPORTAR_VEOLIA",
+          titulo: "1. Enviar a Veolia (Aprobados)",
+          cantidad: cReportar,
+          badge: "LISTO PARA ENTREGA",
+          color: "emerald",
+          desc: `Casos conciliados (${ok} OK + ${corr} corregidos automáticamente). Descarga el Excel y súbelos a la plantilla oficial.`
+        },
+        {
+          code: "DEVOLVER_CAMPO",
+          titulo: "2. Devolver a Terreno (Gestora)",
+          cantidad: cDevolver,
+          badge: "REVISITA OBLIGATORIA",
+          color: "amber",
+          desc: `Reportados como Dirección Errada, pero SÍ existen en Rutero con medidor activo o GPS. Exigir nueva visita.`
+        },
+        {
+          code: "ALTA_UH",
+          titulo: "3. Facturar Altas (+UH)",
+          cantidad: cAltas,
+          badge: `+${altasUh} UNIDADES NUEVAS`,
+          color: "sky",
+          desc: `Predios donde terreno detectó más unidades de las facturadas en SICO. Radicar novedad de incremento.`
+        },
+        {
+          code: "BAJA_DEPURACION",
+          titulo: "4. Depurar / Reducir Cartera",
+          cantidad: cBajas,
+          badge: `${bajasUh} UH / BAJAS`,
+          color: "rose",
+          desc: `Predios con menos unidades reales o inexistentes/muro ciego. Validar fotos y tramitar ajuste en SICO.`
+        }
+      ];
+
+      const grid = document.getElementById("gridDecisiones");
+      grid.innerHTML = cards.map(c => `
+        <div onclick="filtrarPorAccion('${c.code}')"
+          class="cursor-pointer rounded-xl border border-${c.color}-200 bg-${c.color}-50/50 hover:bg-${c.color}-50 p-4 transition shadow-sm hover:shadow">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-${c.color}-100 text-${c.color}-800">${c.badge}</span>
+            <span class="text-xl font-black text-${c.color}-800">${c.cantidad}</span>
+          </div>
+          <h3 class="text-xs font-extrabold text-slate-800">${c.titulo}</h3>
+          <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">${c.desc}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderGraficosYGestoras() {
+      const ok = resultadosAuditados.filter(r => r.Estado_Auditoria === "OK").length;
+      const corr = resultadosAuditados.filter(r => r.Estado_Auditoria === "Corregido").length;
+      const gestErr = resultadosAuditados.filter(r => r.Estado_Auditoria === "Gestión Errada - Devolver a Terreno").length;
+      const alert = resultadosAuditados.filter(r => r.Estado_Auditoria === "Alerta - Acción Cartera").length;
+      const pend = resultadosAuditados.filter(r => r.Estado_Auditoria === "Pendiente Gestión").length;
+
+      if (chartEstadosInstance) chartEstadosInstance.destroy();
+      chartEstadosInstance = new Chart(document.getElementById("chartEstados"), {
+        type: "doughnut",
+        data: {
+          labels: ["OK", "Corregido", "Gestión Errada", "Alerta Cartera", "Pendiente"],
+          datasets: [{
+            data: [ok, corr, gestErr, alert, pend],
+            backgroundColor: ["#10B981", "#0EA5E9", "#F59E0B", "#F43F5E", "#94A3B8"],
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: "right", labels: { boxWidth: 12, font: { size: 11 } } } }
+        }
+      });
+
+      let altasUh = 0, bajasUh = 0;
+      resultadosAuditados.forEach(r => {
+        const d = Number(r["Dif Unidades"]);
+        if (!isNaN(d) && r["Dif Unidades"] !== "") {
+          if (d > 0) altasUh += d;
+          if (d < 0) bajasUh += Math.abs(d);
+        }
+      });
+
+      if (chartUnidadesInstance) chartUnidadesInstance.destroy();
+      chartUnidadesInstance = new Chart(document.getElementById("chartUnidades"), {
+        type: "bar",
+        data: {
+          labels: ["Altas Detectadas (+UH)", "Reducciones / Bajas (-UH)"],
+          datasets: [{
+            label: "Unidades Habitacionales",
+            data: [altasUh, bajasUh],
+            backgroundColor: ["#0284C7", "#E11D48"],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+
+      // Score por Gestora
+      const statsGestoras = {};
+      resultadosAuditados.forEach(r => {
+        if (String(r["ESTADO"]).toUpperCase() !== "COMPLETADO") return;
+        const g = r["Gestora_Campo"] || "Sin nombre";
+        if (!statsGestoras[g]) statsGestoras[g] = { total: 0, ok: 0, corr: 0, err: 0 };
+        statsGestoras[g].total++;
+        if (r.Estado_Auditoria === "OK" || r.Estado_Auditoria === "Alerta - Acción Cartera") statsGestoras[g].ok++;
+        else if (r.Estado_Auditoria === "Corregido") statsGestoras[g].corr++;
+        else if (r.Estado_Auditoria === "Gestión Errada - Devolver a Terreno") statsGestoras[g].err++;
+      });
+
+      const panelG = document.getElementById("panelGestoras");
+      const nombres = Object.keys(statsGestoras);
+      if (nombres.length === 0) {
+        panelG.innerHTML = `<p class="text-xs text-slate-400">Sin casos ejecutados en este corte.</p>`;
+        return;
+      }
+
+      panelG.innerHTML = nombres.map(g => {
+        const s = statsGestoras[g];
+        const score = Math.round(((s.ok + s.corr * 0.5) / s.total) * 100);
+        const barColor = score >= 85 ? "bg-emerald-500" : (score >= 70 ? "bg-amber-500" : "bg-rose-500");
+        return `
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70">
+            <div class="flex justify-between items-center text-xs font-bold text-slate-800">
+              <span class="truncate pr-2">${g}</span>
+              <span class="text-[#1B365D]">${score}% Calidad</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-2 mt-1.5 overflow-hidden">
+              <div class="${barColor} h-2 rounded-full" style="width: ${score}%"></div>
+            </div>
+            <div class="flex justify-between text-[10px] text-slate-500 mt-1.5 font-medium">
+              <span>${s.total} visitas</span>
+              <span>${s.corr} corregidas</span>
+              <span class="text-amber-700 font-bold">${s.err} gest. erradas</span>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function filtrarPorAccion(codigo) {
+      document.getElementById("filtroAccion").value = codigo;
+      document.getElementById("filtroEstado").value = "TODOS";
+      document.getElementById("filtroRutero").value = "TODOS";
+      renderTabla();
+    }
+
+    function resetFiltros() {
+      document.getElementById("filtroAccion").value = "TODOS";
+      document.getElementById("filtroEstado").value = "TODOS";
+      document.getElementById("filtroRutero").value = "TODOS";
+      document.getElementById("buscador").value = "";
+      renderTabla();
     }
 
     function renderTabla() {
-      const filtro = document.getElementById("filtroEstado").value;
+      const filtroAcc = document.getElementById("filtroAccion").value;
+      const filtroEst = document.getElementById("filtroEstado").value;
+      const filtroRut = document.getElementById("filtroRutero").value;
       const q = document.getElementById("buscador").value.toLowerCase();
       const tbody = document.getElementById("tbodyResultados");
       tbody.innerHTML = "";
 
-      resultadosAuditados
-        .filter(r => filtro === "TODOS" || r.Estado_Auditoria === filtro)
-        .filter(r => !q || JSON.stringify(r).toLowerCase().includes(q))
-        .forEach(r => {
-          const badgeClass =
-            r.Estado_Auditoria === "OK" ? "bg-emerald-100 text-emerald-800" :
-            r.Estado_Auditoria === "Corregido" ? "bg-sky-100 text-sky-800" :
-            r.Estado_Auditoria === "Alerta - Acción Cartera" ? "bg-rose-100 text-rose-800" :
-            "bg-slate-200 text-slate-700";
+      const filtrados = resultadosAuditados
+        .filter(r => filtroAcc === "TODOS" || r.Accion_Codigo === filtroAcc)
+        .filter(r => filtroEst === "TODOS" || r.Estado_Auditoria === filtroEst)
+        .filter(r => filtroRut === "TODOS" || r.Existe_en_Rutero === filtroRut)
+        .filter(r => !q || JSON.stringify(r).toLowerCase().includes(q));
 
-          tbody.innerHTML += `
-            <tr class="hover:bg-slate-50">
-              <td class="p-2 font-bold">${r["Caso Orientacion"]}</td>
-              <td class="p-2">${r["Direccion Veolia"]}</td>
-              <td class="p-2 font-mono text-[11px]">${r["Contratos_Predio"]}</td>
-              <td class="p-2 text-center">${r["Rutero_Resumen"]}</td>
-              <td class="p-2 text-center">${r["Campo_Resumen"]}</td>
-              <td class="p-2 text-center"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${badgeClass}">${r.Estado_Auditoria}</span></td>
-              <td class="p-2">${r["Detalle_Ajuste_y_Motivo"]}</td>
-              <td class="p-2">${r["Orientacion_Cartera_y_Accion"]}</td>
-            </tr>`;
-        });
+      document.getElementById("contadorTabla").textContent = `Mostrando ${filtrados.length} de ${resultadosAuditados.length} registros`;
+
+      filtrados.forEach(r => {
+        const badgeClass =
+          r.Estado_Auditoria === "OK" ? "bg-emerald-100 text-emerald-800" :
+          r.Estado_Auditoria === "Corregido" ? "bg-sky-100 text-sky-800" :
+          r.Estado_Auditoria === "Gestión Errada - Devolver a Terreno" ? "bg-amber-200 text-amber-950 border border-amber-400" :
+          r.Estado_Auditoria === "Alerta - Acción Cartera" ? "bg-rose-100 text-rose-800" :
+          "bg-slate-200 text-slate-700";
+
+        const rutBadge =
+          r.Existe_en_Rutero === "SÍ EXISTE EN RUTERO" ? "bg-teal-100 text-teal-800" :
+          r.Existe_en_Rutero === "NO EXISTE EN RUTERO" ? "bg-rose-100 text-rose-800" :
+          "bg-slate-100 text-slate-600";
+
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="p-2.5 font-bold text-[#0F2342]">${r["Caso Orientacion"]}<br><span class="text-[10px] font-normal text-slate-500">${r["Gestora_Campo"]}</span></td>
+            <td class="p-2.5">${r["Direccion Veolia"]}<br><span class="text-[10px] text-slate-400">${r["BARRIO ESTANDARIZADO"]}</span></td>
+            <td class="p-2.5 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${rutBadge}">${r["Existe_en_Rutero"]}</span><br><span class="text-[10px] text-slate-500">${r["Metodo_Cruce_Rutero"]}</span></td>
+            <td class="p-2.5 font-mono text-[11px]">${r["Contratos_Predio"]}<br><span class="text-[10px] text-slate-500">${r["Medidor_Rutero"]}</span></td>
+            <td class="p-2.5 text-center font-medium">${r["Rutero_Resumen"]}</td>
+            <td class="p-2.5 text-center font-medium">${r["Campo_Resumen"]}</td>
+            <td class="p-2.5 text-center"><span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold ${badgeClass}">${r.Estado_Auditoria}</span></td>
+            <td class="p-2.5 text-slate-700">${r["Detalle_Ajuste_y_Motivo"]}</td>
+            <td class="p-2.5 font-semibold text-slate-800">${r["Orientacion_Cartera_y_Accion"]}</td>
+          </tr>`;
+      });
     }
 
     function descargarExcel() {
-      const ws = XLSX.utils.json_to_sheet(resultadosAuditados);
       const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, "101_Auditado_Corregido");
-      XLSX.writeFile(wb, "Orientaciongestion_Auditado_Corregido.xlsx");
+
+      // Hoja 1: Base completa auditada
+      const ws1 = XLSX.utils.json_to_sheet(resultadosAuditados);
+      XLSX.utils.book_append_sheet(wb, ws1, "Auditoria_Completa");
+
+      // Hoja 2: Listos para reportar a Veolia (OK + Corregidos)
+      const listosVeolia = resultadosAuditados.filter(r => r.Accion_Codigo === "REPORTAR_VEOLIA");
+      const ws2 = XLSX.utils.json_to_sheet(listosVeolia);
+      XLSX.utils.book_append_sheet(wb, ws2, "Listos_Reportar_Veolia");
+
+      // Hoja 3: Plan de Acción (Devoluciones a Gestora + Novedades de Cartera)
+      const planAccion = resultadosAuditados.filter(r => ["DEVOLVER_CAMPO", "ALTA_UH", "BAJA_DEPURACION"].includes(r.Accion_Codigo));
+      const ws3 = XLSX.utils.json_to_sheet(planAccion);
+      XLSX.utils.book_append_sheet(wb, ws3, "Plan_Accion_Cartera");
+
+      XLSX.writeFile(wb, "Orientaciongestion_Ejecutivo_Auditado.xlsx");
     }
 
     async function enviarAGoogleSheets() {
@@ -451,7 +841,7 @@
         alert("Pega primero la URL de tu Web App de Google Apps Script en la barra superior.");
         return;
       }
-      document.getElementById("statusMsg").textContent = "Enviando datos protegidos a Google Sheets...";
+      document.getElementById("statusMsg").textContent = "☁️ Enviando datos protegidos a Google Sheets...";
       try {
         await fetch(url, {
           method: "POST",
@@ -459,7 +849,7 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ token: tokenSesion, registros: resultadosAuditados })
         });
-        document.getElementById("statusMsg").textContent = "Sincronización enviada a Google Sheets.";
+        document.getElementById("statusMsg").textContent = "✅ Sincronización completada con Google Sheets.";
         alert("¡Listo! Revisa la pestaña '101_Auditado_Corregido' en tu Google Sheets.");
       } catch (err) {
         alert("Error enviando a Google Sheets: " + err);
