@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Orientaciongestion | Auditoría Inteligente y Toma de Decisiones</title>
+  <title>Orientaciongestion | Contraste Dirección Veolia vs Google Maps</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -24,7 +24,7 @@
           Plataforma de Inteligencia Catastral
         </div>
         <h2 class="text-2xl font-black text-[#0F2342] mt-3 tracking-tight">ORIENTACIONGESTION</h2>
-        <p class="text-xs text-slate-500 mt-1">Revisión Rápida, Estadísticas de Decisión y Auditoría Catastral</p>
+        <p class="text-xs text-slate-500 mt-1">Contraste Dirección Veolia Ejecutada vs. Google Maps y Rutero</p>
       </div>
       <div class="space-y-4">
         <div>
@@ -48,9 +48,9 @@
     </div>
   </div>
 
-  <!-- MODAL DE REVISIÓN RÁPIDA (INSPECTOR DE CASO) -->
+  <!-- MODAL DE REVISIÓN RÁPIDA (INSPECTOR DE CASO + MAPS) -->
   <div id="modalInspector" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center z-40 p-4">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full overflow-hidden border border-slate-200">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full overflow-hidden border border-slate-200">
       <div class="hero-gradient text-white px-6 py-4 flex justify-between items-center">
         <div>
           <span id="modBadge" class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-white/20">CASO</span>
@@ -60,7 +60,7 @@
       </div>
       <div id="modBody" class="p-6 space-y-4 max-h-[75vh] overflow-y-auto text-xs"></div>
       <div class="bg-slate-50 px-6 py-3.5 border-t border-slate-200 flex flex-wrap justify-between items-center gap-2">
-        <div class="flex gap-2">
+        <div class="flex flex-wrap gap-2">
           <button onclick="cambiarDecisionManual('REPORTAR_VEOLIA')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3.5 py-2 rounded-lg text-xs">
             ✓ Aprobar para Veolia
           </button>
@@ -89,9 +89,9 @@
           <div>
             <div class="flex items-center gap-2">
               <h1 class="text-lg font-black tracking-tight">ORIENTACIONGESTION</h1>
-              <span class="text-[10px] font-bold bg-sky-400/20 text-sky-200 border border-sky-300/30 px-2 py-0.5 rounded-full">v7.0 AUDITORÍA ÁGIL</span>
+              <span class="text-[10px] font-bold bg-sky-400/20 text-sky-200 border border-sky-300/30 px-2 py-0.5 rounded-full">v9.0 DIRECCIÓN VEOLIA ↔ MAPS</span>
             </div>
-            <p class="text-[11px] text-slate-300">Conclusiones Automáticas, Analítica por Comuna/Categoría y Revisión 1-Clic</p>
+            <p class="text-[11px] text-slate-300">Contraste Directo de la Dirección Ejecutada (Veolia) contra Google Maps, GPS de Campo y Rutero</p>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -113,7 +113,7 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
           <div>
             <h2 class="text-sm font-extrabold text-[#0F2342] uppercase tracking-wide">1. Carga de Bases Operativas</h2>
-            <p class="text-xs text-slate-500">Carga Asignados, Ejecutados y Rutero para generar diagnóstico ejecutivo, gráficos y decisiones inmediatas.</p>
+            <p class="text-xs text-slate-500">Carga Asignados, Ejecutados y Rutero para contrastar cada Dirección Veolia ejecutada contra Google Maps.</p>
           </div>
           <span id="statusMsg" class="text-xs font-semibold text-sky-700 bg-sky-50 px-3 py-1 rounded-full border border-sky-200 hidden"></span>
         </div>
@@ -138,7 +138,11 @@
 
         <div class="mt-4 flex flex-wrap items-center gap-3">
           <button onclick="ejecutarAuditoria()" class="bg-[#1B365D] hover:bg-[#0F2342] text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-md transition">
-            ⚡ Ejecutar Auditoría y Generar Conclusiones
+            ⚡ Ejecutar Auditoría y Generar Enlaces Maps
+          </button>
+          <button id="btnGeoEjecutados" onclick="validarTodosEjecutadosEnMapa()" disabled
+            class="bg-indigo-600 disabled:bg-slate-300 hover:bg-indigo-700 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-md transition">
+            🌍 Contrastar Todas las Direcciones Ejecutadas en Mapa
           </button>
           <button id="btnAprobarLote" onclick="aprobarTodosConformes()" disabled
             class="bg-teal-700 disabled:bg-slate-300 hover:bg-teal-800 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-md transition">
@@ -146,7 +150,7 @@
           </button>
           <button id="btnDescargar" onclick="descargarExcel()" disabled
             class="bg-emerald-600 disabled:bg-slate-300 hover:bg-emerald-700 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-md transition">
-            📥 Descargar Excel (4 Hojas Listas)
+            📥 Descargar Excel (4 Hojas + Links Veolia Maps)
           </button>
           <button id="btnSyncSheets" onclick="enviarAGoogleSheets()" disabled
             class="bg-sky-700 disabled:bg-slate-300 hover:bg-sky-800 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-md transition">
@@ -188,17 +192,17 @@
           <p id="kpiBalanceUh" class="text-[11px] text-slate-500 mt-0.5">+0 altas / 0 bajas</p>
         </div>
         <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 relative overflow-hidden">
-          <div class="absolute top-0 left-0 w-1.5 h-full bg-teal-600"></div>
-          <p class="text-[11px] font-bold text-teal-800 uppercase">En Rutero Maestro</p>
-          <p id="kpiEnRutero" class="text-2xl font-black text-teal-800 mt-1">0</p>
-          <p id="kpiNoRutero" class="text-[11px] text-slate-500 mt-0.5">0 fuera de Rutero</p>
+          <div class="absolute top-0 left-0 w-1.5 h-full bg-indigo-600"></div>
+          <p class="text-[11px] font-bold text-indigo-800 uppercase">Verificados Mapa</p>
+          <p id="kpiGeoOk" class="text-2xl font-black text-indigo-800 mt-1">0</p>
+          <p id="kpiGeoAlert" class="text-[11px] text-slate-500 mt-0.5">0 desvíos GPS</p>
         </div>
       </section>
 
       <!-- 3. CONCLUSIONES AUTOMÁTICAS Y PLAN DE ACCIÓN -->
       <section id="panelAnalitico" class="hidden space-y-5">
 
-        <!-- CONCLUSIONES INTELIGENTES PARA EL AUDITOR -->
+        <!-- CONCLUSIONES INTELIGENTES -->
         <div class="bg-gradient-to-r from-[#0F2342] to-[#1B365D] text-white p-5 rounded-2xl shadow-md">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-3">
             <div>
@@ -218,12 +222,12 @@
           <div id="gridDecisiones" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
         </div>
 
-        <!-- 4 VISUALES ESTADÍSTICOS AVANZADOS -->
+        <!-- 4 VISUALES ESTADÍSTICOS -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
             <div class="flex justify-between items-center mb-2">
               <h3 class="text-xs font-extrabold text-[#0F2342] uppercase">1. Concentración de Hallazgos por Comuna</h3>
-              <span class="text-[11px] text-slate-400">OK vs. Novedades/Errores</span>
+              <span class="text-[11px] text-slate-400">Listos vs. Novedades/Errores</span>
             </div>
             <div class="h-60">
               <canvas id="chartComunas"></canvas>
@@ -242,7 +246,7 @@
 
           <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
             <div class="flex justify-between items-center mb-2">
-              <h3 class="text-xs font-extrabold text-[#0F2342] uppercase">3. Comparativo Unidades Facturadas (Rutero) vs. Reales (Campo)</h3>
+              <h3 class="text-xs font-extrabold text-[#0F2342] uppercase">3. Unidades Facturadas (Rutero) vs. Reales (Campo)</h3>
               <span class="text-[11px] text-slate-400">Residencial vs. No Residencial</span>
             </div>
             <div class="h-56">
@@ -264,7 +268,7 @@
       <section class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
         <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-4 gap-3">
           <div>
-            <h2 class="text-sm font-extrabold text-[#0F2342] uppercase tracking-wide">3. Mesa de Revisión Rápida (Haz clic en "Revisar" para inspeccionar y decidir)</h2>
+            <h2 class="text-sm font-extrabold text-[#0F2342] uppercase tracking-wide">3. Contraste Ejecutado: Dirección Veolia vs. Google Maps y Rutero</h2>
             <p id="contadorTabla" class="text-xs text-slate-500">Mostrando 0 registros</p>
           </div>
           <div class="flex flex-wrap gap-2 w-full lg:w-auto">
@@ -289,7 +293,7 @@
               <option value="OK">OK</option>
               <option value="Pendiente Gestión">Pendiente</option>
             </select>
-            <input id="buscador" onkeyup="renderTabla()" type="text" placeholder="Buscar caso, comuna, medidor, contrato..."
+            <input id="buscador" onkeyup="renderTabla()" type="text" placeholder="Buscar caso, dirección Veolia, medidor..."
               class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-[#1B365D]" />
           </div>
         </div>
@@ -298,11 +302,11 @@
           <table class="min-w-full text-xs border-collapse">
             <thead class="bg-[#0F2342] text-white sticky top-0 z-10">
               <tr>
-                <th class="p-2.5 text-left">Caso / Comuna</th>
-                <th class="p-2.5 text-left">Dirección / Barrio</th>
+                <th class="p-2.5 text-left">Caso / Estado</th>
+                <th class="p-2.5 text-left">Dirección Veolia (Ejecutado)</th>
+                <th class="p-2.5 text-center">Contraste Google Maps</th>
                 <th class="p-2.5 text-center">Rutero Maestro</th>
-                <th class="p-2.5 text-center">Rutero (R/NR/Tot)</th>
-                <th class="p-2.5 text-center">Campo (R/NR/Tot)</th>
+                <th class="p-2.5 text-center">Rutero vs Campo</th>
                 <th class="p-2.5 text-center">Estado Auditoría</th>
                 <th class="p-2.5 text-left">Diagnóstico y Acción</th>
                 <th class="p-2.5 text-center">Revisión</th>
@@ -398,6 +402,40 @@
       return tokens.map(t => /^\d+$/.test(t) ? String(parseInt(t, 10)) : t).join(" ");
     }
 
+    // Formatea específicamente la DIRECCIÓN DE VEOLIA para buscarla en Google Maps Cali
+    function formatearDireccionVeoliaMaps(dirVeolia) {
+      if (!dirVeolia) return "";
+      let s = String(dirVeolia).toUpperCase().trim();
+      // Quitar complementos internos (APTO, CASA, LOCAL) para que Google Maps encuentre la placa exacta en la vía
+      s = s.replace(/(APTO|APARTAMENTO|LC|LOCAL|LOC|CASA|CAS|PISO|BLQ|LO|REF|INT|TORRE|EDIF|OF|BODEGA).*$/, "");
+      s = s.replace(/[#]/g, " ");
+      // Unir letras de vía (ej. "27 D" -> "27D", "26 I1" -> "26I1")
+      s = s.replace(/(\d+)\s+([A-Z]{1,3}\d*)/g, "$1$2");
+      s = s.replace(/(CALLE|CLL|CL)/g, "Calle");
+      s = s.replace(/(CARRERA|CRA|CR|K)/g, "Carrera");
+      s = s.replace(/(DIAGONAL|DG)/g, "Diagonal");
+      s = s.replace(/(TRANSVERSAL|TRV|TRANS|TR)/g, "Transversal");
+      s = s.replace(/(AVENIDA|AV)/g, "Avenida");
+      s = s.replace(/\s+/g, " ").trim();
+      return `${s}, Cali, Valle del Cauca, Colombia`;
+    }
+
+    function construirUrlMapsDireccionVeolia(dirVeolia) {
+      const q = formatearDireccionVeoliaMaps(dirVeolia);
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+    }
+
+    function calcularDistanciaMetros(lat1, lon1, lat2, lon2) {
+      const R = 6371e3;
+      const p1 = lat1 * Math.PI / 180;
+      const p2 = lat2 * Math.PI / 180;
+      const dp = (lat2 - lat1) * Math.PI / 180;
+      const dl = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dp / 2) * Math.sin(dp / 2) + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) * Math.sin(dl / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return Math.round(R * c);
+    }
+
     function extraerUnidadesTexto(obs) {
       const u = String(obs || "").toUpperCase();
       const mapNum = { UNA: 1, UN: 1, DOS: 2, TRES: 3, CUATRO: 4, CINCO: 5, SEIS: 6, SIETE: 7, OCHO: 8, NUEVE: 9, DIEZ: 10 };
@@ -419,7 +457,7 @@
       }
       const statusEl = document.getElementById("statusMsg");
       statusEl.classList.remove("hidden");
-      statusEl.textContent = "Analizando bases, calculando estadísticas y generando conclusiones...";
+      statusEl.textContent = "Analizando ejecutados, construyendo búsqueda Google Maps de Dirección Veolia y cruzando Rutero...";
 
       const data101 = await leerExcel(f101);
       const dataEj = await leerExcel(fEj);
@@ -456,10 +494,18 @@
         const cat = String(row["Categoria"] || "").trim();
         const gestora = String(ej["NOMBRE FUNCIONARIO"] || "Sin asignar").trim();
 
+        // La Dirección Veolia exacta del caso (priorizando Ejecutados si viene allí, o Asignados 101)
+        const dirVeolia = String(ej["DIRECCIÓN VEOLIA"] || ej["DIRECCION VEOLIA"] || row["Direccion Veolia"] || "").trim();
         const comRut = String(rut["COMUNA"] || row["Comuna"] || "").trim();
-        const dirEst = String(rut["DIRECCION ESTANDARIZADA"] || row["Direccion Veolia"] || "").trim();
-        const streetKey = `${normalizarLlaveCali(dirEst)}_${comRut}`;
-        const hermanos = [...(mapRutCalle.get(streetKey) || []), ...(mapRutContrato.get(contSico) || [])];
+        const dirEstRutero = String(rut["DIRECCION ESTANDARIZADA"] || dirVeolia).trim();
+
+        const streetKey = `${normalizarLlaveCali(dirVeolia)}_${comRut}`;
+        const streetKeyRut = `${normalizarLlaveCali(dirEstRutero)}_${comRut}`;
+        const hermanos = [
+          ...(mapRutCalle.get(streetKey) || []),
+          ...(mapRutCalle.get(streetKeyRut) || []),
+          ...(mapRutContrato.get(contSico) || [])
+        ];
         const unicosMap = new Map();
         hermanos.forEach(h => unicosMap.set(String(h["PRODUCTO"]).trim(), h));
         const listaPredio = Array.from(unicosMap.values());
@@ -468,7 +514,7 @@
         let metodoCruceRutero = "No encontrado en Rutero";
         if (mapRutProd.has(prodSico)) metodoCruceRutero = "Por Producto exacto";
         else if (mapRutContrato.has(contSico)) metodoCruceRutero = "Por Contrato exacto";
-        else if (existeEnRutero) metodoCruceRutero = "Por Dirección estandarizada";
+        else if (existeEnRutero) metodoCruceRutero = "Por Dirección Veolia";
 
         const estadoExistenciaRutero = fRut
           ? (existeEnRutero ? "SÍ EXISTE EN RUTERO" : "NO EXISTE EN RUTERO")
@@ -501,13 +547,21 @@
           else rutNoRes = uSico;
         }
 
+        // Capturar GPS tomado por el gestor en Ejecutados (si existe columna LATITUD / LONGITUD / GPS)
+        let gpsGestorStr = "";
+        const latEj = ej["LATITUD"] || ej["LATITUD GESTION"] || ej["Latitud"] || "";
+        const lonEj = ej["LONGITUD"] || ej["LONGITUD GESTION"] || ej["Longitud"] || "";
+        if (latEj && lonEj && String(latEj) !== "0") {
+          gpsGestorStr = `${String(latEj).trim()}, ${String(lonEj).trim()}`;
+        }
+
         let ajustes = [];
         let estadoAud = "Pendiente Gestión";
         let accionCodigo = "GESTIONAR_PENDIENTE";
         let tipologia = "Pendiente Visita";
         let accion = existeEnRutero
-          ? `PROGRAMAR VISITA: Predio verificado en Rutero (${listaPredio.length} producto(s), ${rutTot} UH).`
-          : "PROGRAMAR VISITA: Validar existencia física y medidor en terreno.";
+          ? `PROGRAMAR VISITA: Dirección Veolia verificada en Rutero (${listaPredio.length} producto(s), ${rutTot} UH).`
+          : "PROGRAMAR VISITA: Validar existencia física de Dirección Veolia en terreno.";
         let campoResumen = "Pendiente";
         let totCampo = "";
         let difU = 0;
@@ -555,26 +609,26 @@
               estadoAud = "Gestión Errada - Devolver a Terreno";
               accionCodigo = "DEVOLVER_CAMPO";
               tipologia = "Gestión Errada (Existe en Rutero)";
-              ajustes.unshift(`GESTIÓN ERRADA (${gestora}): Marcó '${detRes || "NO LOCALIZADO"}', pero el predio SÍ EXISTE en Rutero (${dirEst} | Medidor: ${medidoresTxt}${tieneGpsRutero ? " | GPS: " + gpsRuteroStr : ""}).`);
-              accion = `DEVOLVER A TERRENO: Exigir revisita con medidor (${medidoresTxt})${tieneGpsRutero ? " y GPS (" + gpsRuteroStr + ")" : ""}.`;
+              ajustes.unshift(`GESTIÓN ERRADA (${gestora}): Marcó '${detRes || "NO LOCALIZADO"}', pero la Dirección Veolia '${dirVeolia}' SÍ EXISTE en Rutero (${dirEstRutero} | Medidor: ${medidoresTxt}${tieneGpsRutero ? " | GPS: " + gpsRuteroStr : ""}).`);
+              accion = `DEVOLVER A TERRENO: Exigir revisita en '${dirVeolia}' con medidor (${medidoresTxt})${tieneGpsRutero ? " y GPS (" + gpsRuteroStr + ")" : ""}.`;
             } else if (existeEnRutero && !tieneMedidorActivo && !tieneGpsRutero) {
               estadoAud = "Alerta - Acción Cartera";
               accionCodigo = "BAJA_DEPURACION";
               tipologia = "Baja / Englobe por Validar Foto";
-              ajustes.unshift(`SÍ EXISTE EN RUTERO SIN MEDIDOR (${gestora}): Marcó '${detRes}'. Figura sin medidor ni GPS (${dirEst}).`);
-              accion = `VALIDAR FOTOS Y DEPURAR: Si soporte fotográfico confirma muro ciego/demolición, tramitar baja en SICO.`;
+              ajustes.unshift(`SÍ EXISTE EN RUTERO SIN MEDIDOR (${gestora}): Marcó '${detRes}'. Figura en Rutero (${dirEstRutero}), sin medidor ni GPS.`);
+              accion = `VALIDAR EN GOOGLE MAPS Y FOTOS: Verificar fachada de '${dirVeolia}' antes de tramitar baja en SICO.`;
             } else {
               estadoAud = "Alerta - Acción Cartera";
               accionCodigo = "BAJA_DEPURACION";
               tipologia = "Baja Definitiva (No en Rutero)";
-              ajustes.unshift(`NO EXISTE EN RUTERO: Confirmado ausente en terreno y Rutero.`);
-              accion = "BAJA DE CARTERA PROCEDENTE: Tramitar baja definitiva en SICO.";
+              ajustes.unshift(`NO EXISTE EN RUTERO: Confirmado ausente en Rutero.`);
+              accion = "VERIFICAR EN GOOGLE MAPS Y DEPURAR: Confirmar si la nomenclatura existe en el mapa antes de dar de baja en SICO.";
             }
           } else if (!existeEnRutero && fRut) {
             estadoAud = "Alerta - Acción Cartera";
             accionCodigo = "ALTA_UH";
             tipologia = "Incorporación Nueva (+UH)";
-            ajustes.unshift(`PREDIO FUERA DE RUTERO: Gestora reportó ${totCampo} UH en predio no registrado en Rutero.`);
+            ajustes.unshift(`PREDIO FUERA DE RUTERO: Gestora reportó ${totCampo} UH en '${dirVeolia}', no registrada en Rutero.`);
             accion = "INCORPORAR A RUTERO: Validar contrato/producto nuevo antes de reportar a Veolia.";
           } else if (difU > 0) {
             accion = `FACTURAR ALTA (+${difU} UH): Incorporar ${difU} unidad(es) omitida(s) en SICO.`;
@@ -601,12 +655,17 @@
           }
         }
 
+        // SIEMPRE construir la búsqueda de Google Maps usando la DIRECCIÓN VEOLIA exacta
+        const urlMapsDirVeolia = construirUrlMapsDireccionVeolia(dirVeolia);
+
         return {
           ...row,
+          "ESTADO_EJECUCION": estado,
           "Gestora_Campo": gestora,
+          "Direccion_Veolia_Ejecutada": dirVeolia,
           "Existe_en_Rutero": estadoExistenciaRutero,
           "Metodo_Cruce_Rutero": metodoCruceRutero,
-          "Dirección EMCALI": dirEst,
+          "Dirección EMCALI": dirEstRutero,
           "BARRIO ESTANDARIZADO": barrioEst,
           "COMUNA ESTANDARIZADA": comRut,
           "Rutero_Res": rutRes,
@@ -622,6 +681,11 @@
           "Contratos_Predio": Array.from(contratosSet).join(", "),
           "Medidor_Rutero": medidoresTxt,
           "GPS_Rutero": gpsRuteroStr || "Sin GPS",
+          "GPS_Gestor_Campo": gpsGestorStr || "Sin GPS en Ejecutados",
+          "Contraste_Google_Maps": estado === "COMPLETADO" ? "Listo para contrastar" : "Pendiente ejecución",
+          "Coords_Maps_Veolia": "",
+          "Distancia_Desvio_Metros": "",
+          "Link_Google_Maps_Direccion_Veolia": urlMapsDirVeolia,
           "Rutero_Resumen": `${rutRes} Res / ${rutNoRes} No Res / Tot: ${rutTot}`,
           "Campo_Resumen": campoResumen,
           "Observacion_Campo": obsCampo,
@@ -636,20 +700,96 @@
       renderTabla();
 
       document.getElementById("panelAnalitico").classList.remove("hidden");
+      document.getElementById("btnGeoEjecutados").disabled = false;
       document.getElementById("btnAprobarLote").disabled = false;
       document.getElementById("btnDescargar").disabled = false;
       document.getElementById("btnSyncSheets").disabled = false;
-      statusEl.textContent = `✅ Auditoría lista: ${resultadosAuditados.length} casos procesados y clasificados.`;
+      statusEl.textContent = `✅ Auditoría lista: ${resultadosAuditados.length} casos cargados. Haz clic en "Maps: Dir. Veolia" en cualquier fila o contrasta todos los ejecutados.`;
+    }
+
+    async function geocodificarDireccionVeolia(dirVeolia) {
+      const q = formatearDireccionVeoliaMaps(dirVeolia);
+      const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q)}`;
+      try {
+        const resp = await fetch(url, { headers: { "Accept-Language": "es" } });
+        const data = await resp.json();
+        if (data && data.length > 0) {
+          return {
+            encontrada: true,
+            lat: parseFloat(data[0].lat),
+            lon: parseFloat(data[0].lon)
+          };
+        }
+        return { encontrada: false };
+      } catch (e) {
+        return { encontrada: false, error: true };
+      }
+    }
+
+    // Contrasta TODAS las direcciones de Veolia de los casos EJECUTADOS (COMPLETADO) contra el mapa
+    async function validarTodosEjecutadosEnMapa() {
+      const statusEl = document.getElementById("statusMsg");
+      statusEl.classList.remove("hidden");
+      const ejecutados = resultadosAuditados.filter(r => r.ESTADO_EJECUCION === "COMPLETADO");
+
+      if (ejecutados.length === 0) {
+        alert("No hay casos ejecutados (COMPLETADO) para contrastar en el mapa.");
+        return;
+      }
+
+      let ubicadas = 0;
+      let noUbicadas = 0;
+
+      for (let i = 0; i < ejecutados.length; i++) {
+        const r = ejecutados[i];
+        statusEl.textContent = `🌍 Contrastando Dirección Veolia ejecutada (${i + 1}/${ejecutados.length}): ${r.Direccion_Veolia_Ejecutada}...`;
+        const res = await geocodificarDireccionVeolia(r.Direccion_Veolia_Ejecutada);
+
+        if (res.encontrada) {
+          ubicadas++;
+          const latStr = res.lat.toFixed(6);
+          const lonStr = res.lon.toFixed(6);
+          r.Coords_Maps_Veolia = `${latStr}, ${lonStr}`;
+          r.Link_Google_Maps_Direccion_Veolia = `https://www.google.com/maps/search/?api=1&query=${latStr},${lonStr}`;
+
+          // Si el gestor capturó GPS en Ejecutados o existe GPS en Rutero, calcular distancia en metros
+          const refGps = r.GPS_Gestor_Campo !== "Sin GPS en Ejecutados" ? r.GPS_Gestor_Campo : (r.GPS_Rutero !== "Sin GPS" ? r.GPS_Rutero : "");
+          if (refGps && refGps.includes(",")) {
+            const parts = refGps.split(",").map(x => parseFloat(x.trim()));
+            if (!isNaN(parts[0]) && !isNaN(parts[1])) {
+              const dist = calcularDistanciaMetros(res.lat, res.lon, parts[0], parts[1]);
+              r.Distancia_Desvio_Metros = dist;
+              r.Contraste_Google_Maps = dist <= 120
+                ? `✅ Existe en Mapa (${dist}m del GPS)`
+                : `⚠️ Existe en Mapa (Desvío ${dist}m)`;
+            } else {
+              r.Contraste_Google_Maps = `✅ Existe en Mapa (${latStr}, ${lonStr})`;
+            }
+          } else {
+            r.Contraste_Google_Maps = `✅ Existe en Mapa (${latStr}, ${lonStr})`;
+          }
+        } else {
+          noUbicadas++;
+          r.Contraste_Google_Maps = "⚠️ No hallada auto (Abrir Maps)";
+        }
+
+        if (i % 3 === 0 || i === ejecutados.length - 1) {
+          document.getElementById("kpiGeoOk").textContent = ubicadas;
+          document.getElementById("kpiGeoAlert").textContent = `${noUbicadas} por revisar manual`;
+          renderTabla();
+        }
+        await new Promise(resolve => setTimeout(resolve, 1050));
+      }
+
+      statusEl.textContent = `✅ Contraste completado: ${ubicadas} Direcciones Veolia ubicadas en mapa y ${noUbicadas} para verificación visual en Google Maps.`;
     }
 
     function actualizarKPIsYConclusiones() {
       const tot = resultadosAuditados.length;
-      const comp = resultadosAuditados.filter(r => String(r["ESTADO"]).toUpperCase() === "COMPLETADO").length;
+      const comp = resultadosAuditados.filter(r => r.ESTADO_EJECUCION === "COMPLETADO").length;
       const ok = resultadosAuditados.filter(r => r.Estado_Auditoria === "OK").length;
       const corr = resultadosAuditados.filter(r => r.Estado_Auditoria === "Corregido").length;
       const gestErr = resultadosAuditados.filter(r => r.Estado_Auditoria === "Gestión Errada - Devolver a Terreno").length;
-      const enRut = resultadosAuditados.filter(r => r.Existe_en_Rutero === "SÍ EXISTE EN RUTERO").length;
-      const noRut = resultadosAuditados.filter(r => r.Existe_en_Rutero === "NO EXISTE EN RUTERO").length;
 
       let altasUh = 0, bajasUh = 0;
       resultadosAuditados.forEach(r => {
@@ -669,10 +809,7 @@
       document.getElementById("kpiGestErr").textContent = gestErr;
       document.getElementById("kpiNetoUh").textContent = `${netoUh >= 0 ? "+" + netoUh : netoUh} UH`;
       document.getElementById("kpiBalanceUh").textContent = `+${altasUh} altas / ${bajasUh} bajas`;
-      document.getElementById("kpiEnRutero").textContent = enRut;
-      document.getElementById("kpiNoRutero").textContent = `${noRut} fuera de Rutero`;
 
-      // Generar 4 Conclusiones Inteligentes automáticas
       const pctAutoAprobado = comp ? Math.round(((ok + corr) / comp) * 100) : 0;
       const comunasAlertas = {};
       resultadosAuditados.forEach(r => {
@@ -687,26 +824,24 @@
         {
           icono: "⚡",
           titulo: `Ahorro de revisión: ${pctAutoAprobado}% (${ok + corr} de ${comp} ejecutados) ya están listos`,
-          texto: `El sistema concilió ${ok} casos exactos y corrigió automáticamente ${corr} errores de digitación/barrio. Puedes aprobarlos en un clic sin revisarlos uno a uno.`
+          texto: `El sistema concilió ${ok} casos exactos y corrigió automáticamente ${corr} errores de digitación/barrio. Puedes aprobarlos en un clic.`
+        },
+        {
+          icono: "🗺️",
+          titulo: `Contraste directo Dirección Veolia ↔ Google Maps en los ${comp} ejecutados`,
+          texto: `Cada fila ejecutada busca la Dirección Veolia exacta en Google Maps Cali y permite contrastarla contra el Rutero y las fotos de terreno.`
         },
         {
           icono: "🚨",
           titulo: `${gestErr} casos con Gestión Errada detectados contra el Rutero`,
           texto: gestErr > 0
-            ? `La gestora los marcó como Dirección Errada, pero el Rutero confirma medidor activo o GPS. No los des de baja: devuélvelos a terreno.`
+            ? `La gestora los marcó como Dirección Errada, pero el Rutero confirma medidor activo o GPS. Ábrelos en Google Maps y devuélvelos a terreno.`
             : `No se detectaron falsas direcciones erradas con medidor activo en este corte.`
         },
         {
           icono: "💰",
-          titulo: `Impacto neto en facturación: ${netoUh >= 0 ? "+" + netoUh : netoUh} Unidades Habitacionales`,
+          titulo: `Impacto neto en facturación: ${netoUh >= 0 ? "+" + netoUh : netoUh} UH (${topComuna ? topComuna[0] : "Cali"})`,
           texto: `Se identificaron +${altasUh} UH nuevas para incorporar a cobro y ${bajasUh} UH para depurar/reducir, evitando cartera ficticia.`
-        },
-        {
-          icono: "📍",
-          titulo: topComuna ? `Foco geográfico prioritario: ${topComuna[0]} (${topComuna[1]} novedades)` : `Cobertura geográfica equilibrada`,
-          texto: topComuna
-            ? `Concentra la mayor cantidad de ajustes de cartera y devoluciones. Filtra por esa comuna para despachar novedades por zona.`
-            : `Todas las comunas presentan conciliación normal en este corte.`
         }
       ];
 
@@ -719,7 +854,6 @@
         </div>
       `).join("");
 
-      // Tarjetas de Decisión Rápida
       const cReportar = resultadosAuditados.filter(r => r.Accion_Codigo === "REPORTAR_VEOLIA").length;
       const cDevolver = resultadosAuditados.filter(r => r.Accion_Codigo === "DEVOLVER_CAMPO").length;
       const cAltas = resultadosAuditados.filter(r => r.Accion_Codigo === "ALTA_UH").length;
@@ -727,9 +861,9 @@
 
       const cards = [
         { code: "REPORTAR_VEOLIA", titulo: "1. Aprobar y Reportar a Veolia", cantidad: cReportar, badge: "SIN NOVEDAD / CORREGIDOS", color: "emerald", desc: "Clic para ver solo los casos listos para entrega oficial." },
-        { code: "DEVOLVER_CAMPO", titulo: "2. Devolver a Gestora (Erradas)", cantidad: cDevolver, badge: "EXISTEN EN RUTERO", color: "amber", desc: "Clic para extraer el listado de revisita con serial de medidor." },
+        { code: "DEVOLVER_CAMPO", titulo: "2. Devolver a Gestora (Erradas)", cantidad: cDevolver, badge: "EXISTEN EN RUTERO", color: "amber", desc: "Clic para ver en Maps la Dirección Veolia y exigir revisita." },
         { code: "ALTA_UH", titulo: "3. Radicar Altas (+UH)", cantidad: cAltas, badge: `+${altasUh} UH NUEVAS`, color: "sky", desc: "Clic para revisar los predios con unidades adicionales detectadas." },
-        { code: "BAJA_DEPURACION", titulo: "4. Validar Fotos y Depurar", cantidad: cBajas, badge: `${bajasUh} UH / BAJAS`, color: "rose", desc: "Clic para revisar reducciones de unidades y muros ciegos." }
+        { code: "BAJA_DEPURACION", titulo: "4. Validar Maps/Fotos y Depurar", cantidad: cBajas, badge: `${bajasUh} UH / BAJAS`, color: "rose", desc: "Clic para verificar fachadas en Google Maps antes de dar de baja." }
       ];
 
       document.getElementById("gridDecisiones").innerHTML = cards.map(c => `
@@ -748,7 +882,6 @@
     function renderGraficos() {
       Object.values(charts).forEach(ch => ch && ch.destroy());
 
-      // 1. Gráfico por Comuna (Apilado: Listos vs Novedades/Errores vs Pendientes)
       const comunaMap = {};
       resultadosAuditados.forEach(r => {
         const c = "Com. " + (r["COMUNA ESTANDARIZADA"] || r["Comuna"] || "S/D");
@@ -777,7 +910,6 @@
         }
       });
 
-      // 2. Tipología de Hallazgos
       const tipCounts = {};
       resultadosAuditados.forEach(r => {
         const t = r.Tipologia_Hallazgo;
@@ -805,10 +937,9 @@
         }
       });
 
-      // 3. Comparativo Unidades Rutero vs Campo (Solo ejecutados)
       let rutR = 0, rutNR = 0, camR = 0, camNR = 0;
       resultadosAuditados.forEach(r => {
-        if (String(r["ESTADO"]).toUpperCase() === "COMPLETADO") {
+        if (r.ESTADO_EJECUCION === "COMPLETADO") {
           rutR += Number(r["Rutero_Res"]) || 0;
           rutNR += Number(r["Rutero_NoRes"]) || 0;
           camR += Number(r["Unidades_Res_Corregidas"]) || 0;
@@ -833,10 +964,9 @@
         }
       });
 
-      // 4. Score por Gestora
       const statsGestoras = {};
       resultadosAuditados.forEach(r => {
-        if (String(r["ESTADO"]).toUpperCase() !== "COMPLETADO") return;
+        if (r.ESTADO_EJECUCION !== "COMPLETADO") return;
         const g = r["Gestora_Campo"] || "Sin nombre";
         if (!statsGestoras[g]) statsGestoras[g] = { total: 0, ok: 0, corr: 0, err: 0 };
         statsGestoras[g].total++;
@@ -916,17 +1046,38 @@
           r.Existe_en_Rutero === "NO EXISTE EN RUTERO" ? "bg-rose-100 text-rose-800" :
           "bg-slate-100 text-slate-600";
 
+        const mapUrl = r.Link_Google_Maps_Direccion_Veolia;
+
         tbody.innerHTML += `
           <tr class="hover:bg-sky-50/40 transition">
-            <td class="p-2.5 font-bold text-[#0F2342]">${r["Caso Orientacion"]}<br><span class="text-[10px] font-semibold text-slate-500">Comuna ${r["COMUNA ESTANDARIZADA"] || r["Comuna"]}</span></td>
-            <td class="p-2.5">${r["Direccion Veolia"]}<br><span class="text-[10px] text-slate-400">${r["BARRIO ESTANDARIZADO"]}</span></td>
-            <td class="p-2.5 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${rutBadge}">${r["Existe_en_Rutero"]}</span><br><span class="text-[10px] text-slate-500">${r["Medidor_Rutero"]}</span></td>
-            <td class="p-2.5 text-center font-medium">${r["Rutero_Resumen"]}</td>
-            <td class="p-2.5 text-center font-medium">${r["Campo_Resumen"]}</td>
+            <td class="p-2.5 font-bold text-[#0F2342]">
+              ${r["Caso Orientacion"]}<br>
+              <span class="text-[10px] font-semibold ${r.ESTADO_EJECUCION === "COMPLETADO" ? "text-emerald-700" : "text-slate-400"}">${r.ESTADO_EJECUCION}</span>
+            </td>
+            <td class="p-2.5">
+              <span class="font-bold text-slate-900">${r.Direccion_Veolia_Ejecutada}</span><br>
+              <span class="text-[10px] text-slate-500">${r["BARRIO ESTANDARIZADO"]} · Com. ${r["COMUNA ESTANDARIZADA"] || r["Comuna"]}</span>
+            </td>
+            <td class="p-2.5 text-center space-y-1">
+              <a href="${mapUrl}" target="_blank" rel="noopener noreferrer"
+                class="inline-block bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 text-[10px] font-bold px-2.5 py-1 rounded-lg">
+                📍 Maps: Dir. Veolia
+              </a>
+              <div class="text-[10px] font-semibold text-slate-600">${r.Contraste_Google_Maps}</div>
+            </td>
+            <td class="p-2.5 text-center">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${rutBadge}">${r["Existe_en_Rutero"]}</span><br>
+              <span class="text-[10px] text-slate-500">${r["Medidor_Rutero"]}</span>
+            </td>
+            <td class="p-2.5 text-center text-[11px]">
+              <div class="text-slate-500">Rut: <strong>${r["Rutero_Resumen"]}</strong></div>
+              <div class="text-sky-800">Cam: <strong>${r["Campo_Resumen"]}</strong></div>
+            </td>
             <td class="p-2.5 text-center"><span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold ${badgeClass}">${r.Estado_Auditoria}</span></td>
             <td class="p-2.5 text-slate-700">${r["Orientacion_Cartera_y_Accion"]}</td>
             <td class="p-2.5 text-center">
-              <button onclick="abrirInspector(${idx})" class="bg-[#1B365D] hover:bg-sky-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg shadow-xs">
+              <button onclick="abrirInspector(${idx})"
+                class="bg-[#1B365D] hover:bg-sky-700 text-white text-[10px] font-bold px-3 py-1.5 rounded-lg">
                 Revisar
               </button>
             </td>
@@ -937,32 +1088,52 @@
     function abrirInspector(idx) {
       casoSeleccionadoIdx = idx;
       const r = resultadosAuditados[idx];
-      document.getElementById("modBadge").textContent = `CASO ${r["Caso Orientacion"]} · ${r["Estado_Auditoria"]}`;
-      document.getElementById("modTitulo").textContent = `${r["Direccion Veolia"]} (${r["BARRIO ESTANDARIZADO"]})`;
+      const mapDirVeolia = r.Link_Google_Maps_Direccion_Veolia;
+      // El mapa incrustado SIEMPRE busca la Dirección de Veolia ejecutada para contrastarla visualmente
+      const embedQuery = encodeURIComponent(r.Coords_Maps_Veolia || formatearDireccionVeoliaMaps(r.Direccion_Veolia_Ejecutada));
+
+      document.getElementById("modBadge").textContent = `CASO ${r["Caso Orientacion"]} · ${r.ESTADO_EJECUCION}`;
+      document.getElementById("modTitulo").textContent = `Dirección Veolia: ${r.Direccion_Veolia_Ejecutada} (${r["BARRIO ESTANDARIZADO"]})`;
       document.getElementById("modBody").innerHTML = `
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
-            <h4 class="font-extrabold text-[#1B365D] uppercase text-[11px]">Información Maestra (SICO & Rutero)</h4>
-            <p><strong>Contratos Predio:</strong> ${r["Contratos_Predio"]}</p>
-            <p><strong>Producto SICO:</strong> ${r["Producto SICO"]}</p>
-            <p><strong>Medidor Rutero:</strong> ${r["Medidor_Rutero"]}</p>
-            <p><strong>GPS Rutero:</strong> ${r["GPS_Rutero"]}</p>
-            <p><strong>Unidades Rutero:</strong> ${r["Rutero_Resumen"]}</p>
+            <h4 class="font-extrabold text-[#1B365D] uppercase text-[11px]">Contraste Dirección Veolia vs. Google Maps</h4>
+            <p><strong>Dirección Veolia (Ejecutado):</strong> ${r.Direccion_Veolia_Ejecutada}</p>
+            <p><strong>Búsqueda en Cali:</strong> ${formatearDireccionVeoliaMaps(r.Direccion_Veolia_Ejecutada)}</p>
+            <p><strong>Resultado Mapa:</strong> <span class="font-bold text-indigo-700">${r.Contraste_Google_Maps}</span></p>
+            <p><strong>GPS Gestor en Campo:</strong> ${r.GPS_Gestor_Campo}</p>
+            <div class="pt-2">
+              <a href="${mapDirVeolia}" target="_blank" class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3.5 py-1.5 rounded-lg text-[11px]">
+                📍 Abrir Dirección Veolia en Google Maps / Street View
+              </a>
+            </div>
           </div>
           <div class="bg-sky-50/60 p-4 rounded-xl border border-sky-200 space-y-1.5">
-            <h4 class="font-extrabold text-sky-900 uppercase text-[11px]">Reporte de Campo y Auditoría</h4>
+            <h4 class="font-extrabold text-sky-900 uppercase text-[11px]">Validación Rutero y Unidades Campo</h4>
+            <p><strong>Existencia Rutero:</strong> ${r["Existe_en_Rutero"]} (${r["Metodo_Cruce_Rutero"]})</p>
+            <p><strong>Contratos / Medidor:</strong> ${r["Contratos_Predio"]} | ${r["Medidor_Rutero"]}</p>
+            <p><strong>Unidades Rutero:</strong> ${r["Rutero_Resumen"]}</p>
+            <p><strong>Unidades Campo:</strong> ${r["Campo_Resumen"]} (Dif: ${r["Dif Unidades"] === "" ? "N/A" : r["Dif Unidades"] + " UH"})</p>
             <p><strong>Gestora:</strong> ${r["Gestora_Campo"]}</p>
-            <p><strong>Unidades Campo:</strong> ${r["Campo_Resumen"]}</p>
-            <p><strong>Diferencia Neta:</strong> ${r["Dif Unidades"] === "" ? "N/A" : r["Dif Unidades"] + " UH"}</p>
-            <p><strong>Estado Revisión:</strong> <span class="font-bold text-[#1B365D]">${r["REVISION_AUDITOR"]}</span></p>
           </div>
         </div>
+
+        <div class="rounded-xl overflow-hidden border border-slate-300 shadow-xs">
+          <div class="bg-slate-100 px-3 py-1.5 text-[11px] font-bold text-slate-700 flex justify-between items-center">
+            <span>Vista Satelital / Fachada de la Dirección Veolia en Google Maps</span>
+            <span class="text-[10px] text-slate-500">Arrastra el muñeco amarillo en Google Maps para ver la fachada real</span>
+          </div>
+          <iframe width="100%" height="240" style="border:0" loading="lazy"
+            src="https://maps.google.com/maps?q=${embedQuery}&t=k&z=18&output=embed">
+          </iframe>
+        </div>
+
         <div class="bg-amber-50/70 p-4 rounded-xl border border-amber-200">
           <h4 class="font-extrabold text-amber-900 uppercase text-[11px] mb-1">Hallazgo de Auditoría y Motivo</h4>
           <p class="text-slate-800">${r["Detalle_Ajuste_y_Motivo"]}</p>
         </div>
         <div class="bg-white p-4 rounded-xl border border-slate-200">
-          <h4 class="font-extrabold text-slate-700 uppercase text-[11px] mb-1">Observación Literal de Campo</h4>
+          <h4 class="font-extrabold text-slate-700 uppercase text-[11px] mb-1">Observación Literal de la Gestora</h4>
           <p class="text-slate-600 italic">"${r["Observacion_Campo"] || "Sin observación registrada"}"</p>
         </div>
       `;
@@ -1018,7 +1189,7 @@
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(resultadosAuditados.filter(r => r.Accion_Codigo === "REPORTAR_VEOLIA")), "2_Listos_Veolia");
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(resultadosAuditados.filter(r => r.Accion_Codigo === "DEVOLVER_CAMPO")), "3_Devolver_Gestora");
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(resultadosAuditados.filter(r => ["ALTA_UH", "BAJA_DEPURACION"].includes(r.Accion_Codigo))), "4_Novedades_Cartera");
-      XLSX.writeFile(wb, "Orientaciongestion_Auditoria_Integral.xlsx");
+      XLSX.writeFile(wb, "Orientaciongestion_Contraste_Veolia_Maps.xlsx");
     }
 
     async function enviarAGoogleSheets() {
